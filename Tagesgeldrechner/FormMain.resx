@@ -127,7 +127,7 @@
     <value>Dieses Tool berechnet den Kontoverlauf eines Tagesgeldkontos nach deinen Eingaben in den entsprechenden Feldern.
 Dabei wird davon ausgegangen das eventuelle Einzahlungen am Monatsanfang erfolgen.
 Weiterhin werden die Zinsen nach dem bei deutschen Banken üblichen Verfahren berechnet.
-(d.h. ein Monat hat 30 Tage und ein Jahr 360 Tage)
+(d.h. ein Monat hat 30,42 Tage und ein Jahr 365 Tage)
 Wenn eine Bank ein anderes Verfahren verwendet kommt es zu einem fehlerhaftem Ergebnis.
 Für eine ungefähre Übersicht der eventuell anfallenden Zinsen ist es aber ausreichend.</value>
   </data>

@@ -10,12 +10,18 @@
 
 Public Class FormMain
 
-    Private Event PropertyChanged()
+    Private Const DAYSPERYEAR As Double = 365.0 ' Tage pro Jahr
+    Private Const DAYSPERMONTH As Double = 30.42 ' Tage pro Monat (365 Tage / 12 Monate)
 
     ''' <summary>
     ''' Speichert den Kontoverlauf
     ''' </summary>
     Private KontoVerlauf As New List(Of KontoInfo)
+
+    ''' <summary>
+    ''' Wird ausgelöst, wenn sich eine der Eigenschaften ändert.
+    ''' </summary>
+    Private Event PropertyChanged()
 
     Public Sub New()
 
@@ -33,6 +39,83 @@ Public Class FormMain
 
     End Sub
 
+    ''' <summary>
+    ''' Setzt globale Variablen abhängig davon, welche TextBox geändert wurde.
+    ''' </summary>
+    ''' <param name="sender">Die TextBox, deren Wert geändert wurde.</param>
+    ''' <param name="value">Der neue Wert, der gesetzt werden soll.</param>
+    Private Sub SetVariables(sender As TextBox, value As Double)
+
+        ' Überprüft, welche TextBox den Wert geändert hat und weist den Wert der entsprechenden Variable zu.
+        Select Case True
+
+            ' Der Anfangssaldo wurde geändert -> Setzt den Startsaldo
+            Case sender Is Me.TextBox_Anfangssaldo
+                StartSaldo = value
+
+            ' Die monatliche Einzahlung wurde geändert -> Setzt die monatliche Einzahlung
+            Case sender Is Me.TextBox_Einzahlung
+                Zahlung = value
+
+            ' Die Laufzeit wurde geändert -> Setzt die Laufzeit
+            Case sender Is Me.TextBox_Laufzeit
+                Laufzeit = value
+
+            ' Der Zinssatz wurde geändert -> Setzt den Zinssatz pro Jahr
+            Case sender Is Me.TextBox_Zinssatz
+                ZinsPa = value
+
+        End Select
+
+    End Sub
+
+    ''' <summary>
+    ''' Wird ausgelöst, wenn sich eine der Eigenschaften ändert.
+    ''' </summary>
+    Private Sub FormMain_PropertyChanged() Handles Me.PropertyChanged
+
+        'Zinswert für Zinszahlung anpassen
+        Me.Calculate_Zinswert()
+
+        'Kontoverlauf berechnen und speichern
+        Me.KontoVerlauf = Me.Calculate_Verlauf()
+
+        'Kontoverlauf anzeigen
+        Me.ShowVerlauf()
+
+    End Sub
+
+    ''' <summary>
+    ''' Zeigt den berechneten Kontoverlauf in der ListView an.
+    ''' </summary>
+    Private Sub ShowVerlauf()
+
+        ' alte Liste löschen
+        Me.ListView_Kontoverlauf.Items.Clear()
+
+        'neue Liste erzeugen
+        For Each KontoInfo As KontoInfo In Me.KontoVerlauf
+
+            ' Eintrag für Monat erzeugen
+            Dim item = New ListViewItem(
+                New String() {
+                KontoInfo.Monat.ToString(),
+                KontoInfo.Kontostand.ToString(),
+                KontoInfo.Zinsen.ToString()})
+
+            ' erzeugten Eintrag hinzufügen
+            Dim unused = Me.ListView_Kontoverlauf.Items.Add(item)
+
+        Next
+
+    End Sub
+
+    ''' <summary>
+    ''' Wird ausgelöst, wenn sich der Text in einer der TextBoxen ändert. Die Eingabe wird überprüft und die
+    ''' entsprechenden Variablen werden aktualisiert.
+    ''' </summary>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
     Private Sub TextBox_Text_Changed(sender As Object, e As EventArgs) Handles TextBox_Anfangssaldo.TextChanged, TextBox_Zinssatz.TextChanged, TextBox_Laufzeit.TextChanged, TextBox_Einzahlung.TextChanged
 
         ' Welche Textbox wurde geändert
@@ -53,6 +136,11 @@ Public Class FormMain
 
     End Sub
 
+    ''' <summary>
+    ''' Überprüft die Eingabe in den TextBoxen und erlaubt nur Zahlen, Steuerzeichen und ein Komma.
+    ''' </summary>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
     Private Sub TextBox_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TextBox_Zinssatz.KeyPress, TextBox_Laufzeit.KeyPress, TextBox_Einzahlung.KeyPress, TextBox_Anfangssaldo.KeyPress
 
         ' Überprüfen, ob die gedrückte Taste eine Zahl, ein Steuerzeichen oder ein Komma ist
@@ -67,6 +155,12 @@ Public Class FormMain
 
     End Sub
 
+    ''' <summary>
+    ''' Wird ausgelöst, wenn der ausgewählte Index in der ComboBox für die Zinszahlung geändert wird. Der gewählte Index
+    ''' wird in der Variablen ZinsTurnus gespeichert und das PropertyChanged-Ereignis wird ausgelöst.
+    ''' </summary>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
     Private Sub ComboBox_SelectedIndex_Changed(sender As Object, e As EventArgs) Handles ComboBoxZinszahlung.SelectedIndexChanged
 
         'Index des gewählten Eintrags abfragen und speichern
@@ -77,18 +171,24 @@ Public Class FormMain
 
     End Sub
 
-    Private Sub FormMain_PropertyChanged() Handles Me.PropertyChanged
+    ''' <summary>
+    ''' Kopiert den Kontostand in die Zwischenablage
+    ''' </summary>
+    ''' <remarks></remarks>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
+    Private Sub ToolStripMenuItemKopieren_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItemKopieren.Click
 
-        'Zinswert für Zinszahlung anpassen
-        Me.Calculate_Zinswert()
+        ' sicherstellen das auch wirklich ein Eintrag ausgewählt ist
+        If Me.ListView_Kontoverlauf.FocusedItem Is Nothing Then Exit Sub
 
-        'Kontoverlauf berechnen und speichern
-        Me.KontoVerlauf = Me.Calculate_Verlauf()
-
-        'Kontoverlauf anzeigen
-        Me.ShowVerlauf()
+        Dim copyvalue As String = Me.ListView_Kontoverlauf.FocusedItem.SubItems.Item(1).Text
+        Clipboard.SetText(copyvalue)
+        Dim unused = MessageBox.Show($"Der Kontostand {copyvalue} wurde in die Zwischenablage kopiert.", "Kopieren", MessageBoxButtons.OK, MessageBoxIcon.Information)
 
     End Sub
+
+#Region "Berechnungsfunktionen für den Kontoverlauf"
 
     ''' <summary>
     ''' Berechnet den Kontoverlauf für ein Tagesgeldkonto.
@@ -199,6 +299,10 @@ Public Class FormMain
 
     End Sub
 
+#End Region
+
+#Region "Berechnungsfunktionen für den Zinswert"
+
     ''' <summary>
     ''' Berechnet den Zinswert für den gewählten Zalungsturnus.
     ''' </summary>
@@ -228,88 +332,42 @@ Public Class FormMain
 
     End Sub
 
-    Private Sub ShowVerlauf()
-
-        ' alte Liste löschen
-        Me.ListView_Kontoverlauf.Items.Clear()
-
-        'neue Liste erzeugen
-        For Each KontoInfo As KontoInfo In Me.KontoVerlauf
-
-            ' Eintrag für Monat erzeugen
-            Dim item = New ListViewItem(
-                New String() {
-                KontoInfo.Monat.ToString(),
-                KontoInfo.Kontostand.ToString(),
-                KontoInfo.Zinsen.ToString()})
-
-            ' erzeugten Eintrag hinzufügen
-            Dim unused = Me.ListView_Kontoverlauf.Items.Add(item)
-
-        Next
-
-    End Sub
-
     ''' <summary>
-    ''' Setzt globale Variablen abhängig davon, welche TextBox geändert wurde.
-    ''' </summary>
-    ''' <param name="sender">Die TextBox, deren Wert geändert wurde.</param>
-    ''' <param name="value">Der neue Wert, der gesetzt werden soll.</param>
-    Private Sub SetVariables(sender As TextBox, value As Double)
-
-        ' Überprüft, welche TextBox den Wert geändert hat und weist den Wert der entsprechenden Variable zu.
-        Select Case True
-
-            ' Der Anfangssaldo wurde geändert -> Setzt den Startsaldo
-            Case sender Is Me.TextBox_Anfangssaldo
-                StartSaldo = value
-
-            ' Die monatliche Einzahlung wurde geändert -> Setzt die monatliche Einzahlung
-            Case sender Is Me.TextBox_Einzahlung
-                Zahlung = value
-
-            ' Die Laufzeit wurde geändert -> Setzt die Laufzeit
-            Case sender Is Me.TextBox_Laufzeit
-                Laufzeit = value
-
-            ' Der Zinssatz wurde geändert -> Setzt den Zinssatz pro Jahr
-            Case sender Is Me.TextBox_Zinssatz
-                ZinsPa = value
-
-        End Select
-
-    End Sub
-
-    ''' <summary>
-    ''' Setzt den monatlichen Zinssatzfaktor basierend auf dem angegebenen Zinssatz.
-    ''' Beispiel: 2% p.a. -> ZinsFaktor = ZinsPa / 360 * 30 / 100 = 0,001666...
+    ''' Setzt den monatlichen Zinssatzfaktor basierend auf dem angegebenen Zinssatz. 
+    ''' Beispiel: 2% p.a. -> ZinsFaktor = ZinsPa / 365 * 30,42 / 100 = 0,0016668493150685
     ''' </summary>
     Private Sub SetMonthlyInterestRate()
 
-        ' ZinsFaktor entspricht dem Zinssatz für 30 Tage (ein Monat)
-        ZinsFaktor = ZinsPa / 360 * 30 / 100
+        ' ZinsFaktor entspricht dem Zinssatz für 30,42 Tage (ein Monat)
+#Disable Warning IDE0047 ' Unnötige Klammern entfernen
+        ZinsFaktor = ((ZinsPa / DAYSPERYEAR) * DAYSPERMONTH) / 100
+#Enable Warning IDE0047 ' Unnötige Klammern entfernen
 
     End Sub
 
     ''' <summary>
-    ''' Setzt den vierteljährlichen Zinssatzfaktor basierend auf dem angegebenen Zinssatz.
-    ''' Beispiel: 2% p.a. -> ZinsFaktor = 2 / 360 * 90 / 100 = 0,005
+    ''' Setzt den vierteljährlichen Zinssatzfaktor basierend auf dem angegebenen Zinssatz. 
+    ''' Beispiel: 2% p.a. ->ZinsFaktor = 2 / 365 * 30,42 * 3 / 100 = 0,0050005479452055
     ''' </summary>
     Private Sub SetQuarterlyInterestRate()
 
-        ' ZinsFaktor entspricht dem Zinssatz für 90 Tage (ein Quartal)
-        ZinsFaktor = ZinsPa / 360 * 90 / 100
+        ' ZinsFaktor entspricht dem Zinssatz für ein Quartal
+#Disable Warning IDE0047 ' Unnötige Klammern entfernen
+        ZinsFaktor = ((ZinsPa / DAYSPERYEAR) * (DAYSPERMONTH * 3)) / 100
+#Enable Warning IDE0047 ' Unnötige Klammern entfernen
 
     End Sub
 
     ''' <summary>
-    ''' Setzt den halbjährlichen Zinssatzfaktor basierend auf dem angegebenen Zinssatz.
-    ''' Beispiel: 2% p.a. -> ZinsFaktor = 2 / 360 * 180 / 100 = 0,01
+    ''' Setzt den halbjährlichen Zinssatzfaktor basierend auf dem angegebenen Zinssatz. 
+    ''' Beispiel: 2% p.a. -> ZinsFaktor = 2 / 365 * 30,42 * 6 / 100 = 0,010001095890411
     ''' </summary>
     Private Sub SetHalfYearlyInterestRate()
 
         ' ZinsFaktor entspricht dem Zinssatz für 180 Tage (ein halbes Jahr)
-        ZinsFaktor = ZinsPa / 360 * 180 / 100
+#Disable Warning IDE0047 ' Unnötige Klammern entfernen
+        ZinsFaktor = ((ZinsPa / DAYSPERYEAR) * (DAYSPERMONTH * 6)) / 100
+#Enable Warning IDE0047 ' Unnötige Klammern entfernen
 
     End Sub
 
@@ -324,21 +382,6 @@ Public Class FormMain
 
     End Sub
 
-    ''' <summary>
-    ''' Kopiert den Kontostand in die Zwischenablage
-    ''' </summary>
-    ''' <remarks></remarks>
-    ''' <param name="sender"></param>
-    ''' <param name="e"></param>
-    Private Sub ToolStripMenuItemKopieren_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItemKopieren.Click
-
-        ' sicherstellen das auch wirklich ein Eintrag ausgewählt ist
-        If Me.ListView_Kontoverlauf.FocusedItem Is Nothing Then Exit Sub
-
-        Dim copyvalue As String = Me.ListView_Kontoverlauf.FocusedItem.SubItems.Item(1).Text
-        Clipboard.SetText(copyvalue)
-        Dim unused = MessageBox.Show($"Der Kontostand {copyvalue} wurde in die Zwischenablage kopiert.", "Kopieren", MessageBoxButtons.OK, MessageBoxIcon.Information)
-
-    End Sub
+#End Region
 
 End Class

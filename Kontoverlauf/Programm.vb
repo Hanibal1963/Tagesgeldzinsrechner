@@ -44,10 +44,11 @@ Module Programm
     ''' Zeigt die Programminformationen
     ''' </summary>
     Private Sub ShowProgrammInfo()
-        Dim Name As String = My.Application.Info.AssemblyName
-        Dim Copyright As String = My.Application.Info.Copyright
-        Dim Version As String = My.Application.Info.Version.ToString()
-        Dim Description As String = My.Application.Info.Description
+        Dim assembly = GetType(Programm).Assembly
+        Dim Name As String = assembly.GetName().Name
+        Dim Copyright As String = assembly.GetCustomAttributes(GetType(System.Reflection.AssemblyCopyrightAttribute), False).Cast(Of System.Reflection.AssemblyCopyrightAttribute)().FirstOrDefault()?.Copyright
+        Dim Version As String = assembly.GetName().Version.ToString()
+        Dim Description As String = assembly.GetCustomAttributes(GetType(System.Reflection.AssemblyDescriptionAttribute), False).Cast(Of System.Reflection.AssemblyDescriptionAttribute)().FirstOrDefault()?.Description
         Console.WriteLine($"{Name} V{Version} {Copyright}{vbCrLf}{Description}")
         Console.WriteLine($"{New String("="c, Len(Description))}{vbCrLf}")
     End Sub

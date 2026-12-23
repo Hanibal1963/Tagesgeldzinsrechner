@@ -30,6 +30,6 @@ Module GlobalVariables
     ''' <summary>
     ''' Speichert den Zinszahlungsturnus
     ''' </summary>
-    Friend ZinsTurnus As Integer = 0
+    Friend ZinsTurnus As Int32 = 0
 
 End Module

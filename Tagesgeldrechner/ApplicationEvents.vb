@@ -11,8 +11,11 @@
 Imports Microsoft.VisualBasic.ApplicationServices
 Imports Microsoft.VisualBasic.Devices
 
+Imports System.Runtime.Versioning
+
 Namespace My
 
+    <SupportedOSPlatform("windows")>
     Partial Friend Class MyApplication
 
         ''' <summary>
@@ -66,7 +69,6 @@ Namespace My
         Private Sub MyApplication_UnhandledException(sender As Object, e As UnhandledExceptionEventArgs) Handles Me.UnhandledException
 
         End Sub
-
     End Class
 
 End Namespace

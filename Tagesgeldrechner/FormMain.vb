@@ -8,6 +8,9 @@
 '
 ' *************************************************************************************************
 
+Imports System.Runtime.Versioning
+
+<SupportedOSPlatform("windows")>
 Public Class FormMain
 
     Private Const DAYSPERYEAR As Double = 365.0 ' Tage pro Jahr

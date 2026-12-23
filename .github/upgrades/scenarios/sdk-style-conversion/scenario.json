@@ -1,0 +1,13 @@
+{
+  "scenarioId": "sdk-style-conversion",
+  "operationId": "5e517ddf-e790-4547-91f1-469110423b62",
+  "description": "Converts legacy .NET projects to SDK-style project format. Use when user wants to convert to SDK-style, modernize project files, or migrate from legacy csproj format. Does not change target frameworks.\n",
+  "startTime": "2026-12-23T17:19:40.9066875Z",
+  "lastUpdateTime": "2026-12-23T17:42:27.0443512Z",
+  "properties": {
+    "taskStates": {
+      "01-tagesgeldrechner-projekt": "Completed"
+    }
+  },
+  "folderPath": ""
+}

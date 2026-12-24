@@ -1,13 +1,8 @@
-﻿' *************************************************************************************************
-' 
-' Zinsinterval.vb
-' Copyright (c) 2025 by Andreas Sauer 
-'
-' Kurzbeschreibung:
-' Definition der Auflistung für die Intervalle der Zinszahlung
-' 
-' *************************************************************************************************
-
+﻿' --------------------------------------------------------------------------------------------------------
+' Datei: ZinsInterval.vb
+' Author: Andreas Sauer
+' Datum: 24.12.2026
+' --------------------------------------------------------------------------------------------------------
 
 ''' <summary>
 ''' Definiert die möglichen Intervalle, in denen Zinsen für ein Tagesgeldkonto gutgeschrieben werden können.

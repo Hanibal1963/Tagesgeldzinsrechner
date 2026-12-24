@@ -65,6 +65,7 @@ Namespace My
         Private Sub MyApplication_UnhandledException(sender As Object, e As UnhandledExceptionEventArgs) Handles Me.UnhandledException
 
         End Sub
+
     End Class
 
 End Namespace

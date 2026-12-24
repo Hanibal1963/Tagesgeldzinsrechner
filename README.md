@@ -1,8 +1,10 @@
-# Tagesgeldzinsrechner
+﻿# Tagesgeldzinsrechner
 
-Dieses Projekt enth�lt zwei Programme mit dem gleichem Ziel:
+Dieses Projekt enthält zwei Programme mit dem gleichem Ziel:
 
 Den Kontoverlauf eines Tagesgeldkontos berechnen.
+
+Beide Programme laufen unter NET10.0
 
 ---
 
@@ -10,7 +12,7 @@ Den Kontoverlauf eines Tagesgeldkontos berechnen.
 
 Ist ein kleines Konsolenprogramm.
 
---- 
+---
 
 ## Tagesgeldrechner
 

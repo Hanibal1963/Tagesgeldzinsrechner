@@ -29,6 +29,6 @@ Imports System.Runtime.InteropServices
 '      Revision
 '
 
-<Assembly: AssemblyVersion("1.2025.0405.1213")>
-<Assembly: AssemblyFileVersion("1.2025.0405.1213")>
+<Assembly: AssemblyVersion("1.2026.1225.1")>
+<Assembly: AssemblyFileVersion("1.2026.1225.1")>
 <Assembly: NeutralResourcesLanguage("de-DE")>

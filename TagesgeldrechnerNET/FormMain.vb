@@ -20,15 +20,19 @@ Public Class FormMain
     Private Event PropertyChanged()
 
     Public Sub New()
+
         ' Dieser Aufruf ist für den Designer erforderlich
         Me.InitializeComponent()
+
         ' Titelzeile des Startfensters anpassen
         Dim title As String = My.Application.Info.Title
         Dim copyright As String = My.Application.Info.Copyright
         Dim version As String = My.Application.Info.Version.ToString
         Me.Text = String.Format("{0} Version {1} {2}", title, version, copyright)
+
         ' Anfangsinitialisierung der Combobox und sicherstellen das auch Werte vorhanden sind
         If Me.ComboBoxZinszahlung.Items.Count > 0 Then Me.ComboBoxZinszahlung.SelectedIndex = 0
+
     End Sub
 
     ''' <summary>

@@ -1,6 +1,6 @@
 ﻿' --------------------------------------------------------------------------------------------------------
 ' Datei: FormMain.vb
-' Author: Andreas Sauer
+' Autor: Andreas Sauer
 ' Datum: 23.12.2026
 ' --------------------------------------------------------------------------------------------------------
 
@@ -8,6 +8,8 @@ Imports System.Runtime.Versioning
 
 <SupportedOSPlatform("windows")>
 Public Class FormMain
+
+    Private ReadOnly ComboBox_Zinszahlung_Strings As String() = {"monatlich", "vierteljährlich", "halbjährlich", "jährlich"}
 
     ''' <summary>
     ''' Speichert den Kontoverlauf
@@ -30,8 +32,9 @@ Public Class FormMain
         Dim version As String = My.Application.Info.Version.ToString
         Me.Text = $"{title } Version {version } {copyright }"
 
-        ' Anfangsinitialisierung der Combobox und sicherstellen das auch Werte vorhanden sind
-        If Me.ComboBoxZinszahlung.Items.Count > 0 Then Me.ComboBoxZinszahlung.SelectedIndex = 0
+		' Anfangsinitialisierung der Combobox und sicherstellen das auch Werte vorhanden sind
+		Me.ComboBox_Zinszahlung.Items.AddRange(Me.ComboBox_Zinszahlung_Strings)
+        Me.ComboBox_Zinszahlung.SelectedIndex = 0
 
     End Sub
 
@@ -123,8 +126,8 @@ Public Class FormMain
     ''' </summary>
     ''' <param name="sender"></param>
     ''' <param name="e"></param>
-    Private Sub ComboBox_SelectedIndex_Changed(sender As Object, e As EventArgs) Handles _
-        ComboBoxZinszahlung.SelectedIndexChanged
+    Private Sub ComboBox_Zinszahlung_SelectedIndexChanged(sender As Object, e As EventArgs) Handles _
+        ComboBox_Zinszahlung.SelectedIndexChanged
 
         ZinsTurnus = CType(sender, ComboBox).SelectedIndex 'Index des gewählten Eintrags abfragen und speichern
         RaiseEvent PropertyChanged() 'Ereignis auslösen
@@ -137,8 +140,8 @@ Public Class FormMain
     ''' <remarks></remarks>
     ''' <param name="sender"></param>
     ''' <param name="e"></param>
-    Private Sub ToolStripMenuItemKopieren_Click(sender As Object, e As EventArgs) Handles _
-        ToolStripMenuItemKopieren.Click
+    Private Sub ToolStripMenuItem_Kopieren_Click(sender As Object, e As EventArgs) Handles _
+        ToolStripMenuItem_Kopieren.Click
 
         If Me.ListView_Kontoverlauf.FocusedItem Is Nothing Then Exit Sub ' sicherstellen das auch wirklich ein Eintrag ausgewählt ist
         Dim copyvalue As String = Me.ListView_Kontoverlauf.FocusedItem.SubItems.Item(1).Text

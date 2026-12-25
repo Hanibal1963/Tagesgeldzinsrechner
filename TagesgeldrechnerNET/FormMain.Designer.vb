@@ -17,281 +17,287 @@ Partial Class FormMain
     'Wird vom Windows Form-Designer benötigt.
     Private components As System.ComponentModel.IContainer
 
-    'Hinweis: Die folgende Prozedur ist für den Windows Form-Designer erforderlich.
-    'Das Bearbeiten ist mit dem Windows Form-Designer möglich.  
-    'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
-    <System.Diagnostics.DebuggerStepThrough()>
-    Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormMain))
-        Me.Label_Startsaldo = New System.Windows.Forms.Label()
-        Me.TextBox_Anfangssaldo = New System.Windows.Forms.TextBox()
-        Me.Label_Einzahlung = New System.Windows.Forms.Label()
-        Me.TextBox_Einzahlung = New System.Windows.Forms.TextBox()
-        Me.Label_Zinssatz = New System.Windows.Forms.Label()
-        Me.Label_Laufzeit = New System.Windows.Forms.Label()
-        Me.TextBox_Zinssatz = New System.Windows.Forms.TextBox()
-        Me.TextBox_Laufzeit = New System.Windows.Forms.TextBox()
-        Me.Label_Zinszahlung = New System.Windows.Forms.Label()
-        Me.ComboBoxZinszahlung = New System.Windows.Forms.ComboBox()
-        Me.ContextMenuStripKontoverlauf = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.ToolStripMenuItemKopieren = New System.Windows.Forms.ToolStripMenuItem()
-        Me.Label_Info = New System.Windows.Forms.Label()
-        Me.HelpProvider = New System.Windows.Forms.HelpProvider()
-        Me.TableLayoutPanel = New System.Windows.Forms.TableLayoutPanel()
-        Me.ListView_Kontoverlauf = New System.Windows.Forms.ListView()
-        Me.ColumnHeader_Monat = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ColumnHeader_Kontostand = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ColumnHeader_Zinsen = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ContextMenuStripKontoverlauf.SuspendLayout()
-        Me.TableLayoutPanel.SuspendLayout()
-        Me.SuspendLayout()
-        '
-        'Label_Startsaldo
-        '
-        Me.Label_Startsaldo.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Label_Startsaldo.Location = New System.Drawing.Point(3, 117)
-        Me.Label_Startsaldo.Margin = New System.Windows.Forms.Padding(3)
-        Me.Label_Startsaldo.Name = "Label_Startsaldo"
-        Me.Label_Startsaldo.Padding = New System.Windows.Forms.Padding(0, 5, 0, 0)
-        Me.Label_Startsaldo.Size = New System.Drawing.Size(152, 23)
-        Me.Label_Startsaldo.TabIndex = 6
-        Me.Label_Startsaldo.Text = "StartSaldo:" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
-        Me.Label_Startsaldo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'TextBox_Anfangssaldo
-        '
-        Me.TextBox_Anfangssaldo.Dock = System.Windows.Forms.DockStyle.Top
-        Me.HelpProvider.SetHelpString(Me.TextBox_Anfangssaldo, "anfänglicher Kontostand (ohne Währungszeichen)")
-        Me.TextBox_Anfangssaldo.Location = New System.Drawing.Point(161, 117)
-        Me.TextBox_Anfangssaldo.Name = "TextBox_Anfangssaldo"
-        Me.TextBox_Anfangssaldo.ScrollBars = System.Windows.Forms.ScrollBars.Both
-        Me.HelpProvider.SetShowHelp(Me.TextBox_Anfangssaldo, True)
-        Me.TextBox_Anfangssaldo.Size = New System.Drawing.Size(152, 20)
-        Me.TextBox_Anfangssaldo.TabIndex = 0
-        Me.TextBox_Anfangssaldo.Text = "0"
-        Me.TextBox_Anfangssaldo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.TextBox_Anfangssaldo.WordWrap = False
-        '
-        'Label_Einzahlung
-        '
-        Me.Label_Einzahlung.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Label_Einzahlung.Location = New System.Drawing.Point(319, 117)
-        Me.Label_Einzahlung.Margin = New System.Windows.Forms.Padding(3)
-        Me.Label_Einzahlung.Name = "Label_Einzahlung"
-        Me.Label_Einzahlung.Size = New System.Drawing.Size(152, 23)
-        Me.Label_Einzahlung.TabIndex = 7
-        Me.Label_Einzahlung.Text = "monatliche Zahlung:"
-        Me.Label_Einzahlung.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'TextBox_Einzahlung
-        '
-        Me.TextBox_Einzahlung.Dock = System.Windows.Forms.DockStyle.Top
-        Me.HelpProvider.SetHelpString(Me.TextBox_Einzahlung, "Höhe der monatlichen Einzahlungen (ohne Währungszeichen)")
-        Me.TextBox_Einzahlung.Location = New System.Drawing.Point(477, 117)
-        Me.TextBox_Einzahlung.Name = "TextBox_Einzahlung"
-        Me.TextBox_Einzahlung.ScrollBars = System.Windows.Forms.ScrollBars.Both
-        Me.HelpProvider.SetShowHelp(Me.TextBox_Einzahlung, True)
-        Me.TextBox_Einzahlung.Size = New System.Drawing.Size(154, 20)
-        Me.TextBox_Einzahlung.TabIndex = 1
-        Me.TextBox_Einzahlung.Text = "0"
-        Me.TextBox_Einzahlung.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.TextBox_Einzahlung.WordWrap = False
-        '
-        'Label_Zinssatz
-        '
-        Me.Label_Zinssatz.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Label_Zinssatz.Location = New System.Drawing.Point(3, 146)
-        Me.Label_Zinssatz.Margin = New System.Windows.Forms.Padding(3)
-        Me.Label_Zinssatz.Name = "Label_Zinssatz"
-        Me.Label_Zinssatz.Size = New System.Drawing.Size(152, 23)
-        Me.Label_Zinssatz.TabIndex = 8
-        Me.Label_Zinssatz.Text = "jährlicher Zinssatz:"
-        Me.Label_Zinssatz.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label_Laufzeit
-        '
-        Me.Label_Laufzeit.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Label_Laufzeit.Location = New System.Drawing.Point(319, 146)
-        Me.Label_Laufzeit.Margin = New System.Windows.Forms.Padding(3)
-        Me.Label_Laufzeit.Name = "Label_Laufzeit"
-        Me.Label_Laufzeit.Size = New System.Drawing.Size(152, 23)
-        Me.Label_Laufzeit.TabIndex = 9
-        Me.Label_Laufzeit.Text = "Laufzeit (Monate):"
-        Me.Label_Laufzeit.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'TextBox_Zinssatz
-        '
-        Me.TextBox_Zinssatz.Dock = System.Windows.Forms.DockStyle.Top
-        Me.HelpProvider.SetHelpString(Me.TextBox_Zinssatz, "Der jährliche Zinssatz (ohne %-Zeichen)")
-        Me.TextBox_Zinssatz.Location = New System.Drawing.Point(161, 146)
-        Me.TextBox_Zinssatz.Name = "TextBox_Zinssatz"
-        Me.TextBox_Zinssatz.ScrollBars = System.Windows.Forms.ScrollBars.Both
-        Me.HelpProvider.SetShowHelp(Me.TextBox_Zinssatz, True)
-        Me.TextBox_Zinssatz.Size = New System.Drawing.Size(152, 20)
-        Me.TextBox_Zinssatz.TabIndex = 2
-        Me.TextBox_Zinssatz.Text = "0"
-        Me.TextBox_Zinssatz.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.TextBox_Zinssatz.WordWrap = False
-        '
-        'TextBox_Laufzeit
-        '
-        Me.TextBox_Laufzeit.Dock = System.Windows.Forms.DockStyle.Top
-        Me.HelpProvider.SetHelpString(Me.TextBox_Laufzeit, "die Laufzeit des zu berechnenden Kontoverlaufs  (in Monaten)")
-        Me.TextBox_Laufzeit.Location = New System.Drawing.Point(477, 146)
-        Me.TextBox_Laufzeit.Name = "TextBox_Laufzeit"
-        Me.TextBox_Laufzeit.ScrollBars = System.Windows.Forms.ScrollBars.Both
-        Me.HelpProvider.SetShowHelp(Me.TextBox_Laufzeit, True)
-        Me.TextBox_Laufzeit.Size = New System.Drawing.Size(154, 20)
-        Me.TextBox_Laufzeit.TabIndex = 3
-        Me.TextBox_Laufzeit.Text = "0"
-        Me.TextBox_Laufzeit.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.TextBox_Laufzeit.WordWrap = False
-        '
-        'Label_Zinszahlung
-        '
-        Me.Label_Zinszahlung.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Label_Zinszahlung.Location = New System.Drawing.Point(3, 175)
-        Me.Label_Zinszahlung.Margin = New System.Windows.Forms.Padding(3)
-        Me.Label_Zinszahlung.Name = "Label_Zinszahlung"
-        Me.Label_Zinszahlung.Size = New System.Drawing.Size(152, 24)
-        Me.Label_Zinszahlung.TabIndex = 10
-        Me.Label_Zinszahlung.Text = "Zinszahlung:"
-        Me.Label_Zinszahlung.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'ComboBoxZinszahlung
-        '
-        Me.ComboBoxZinszahlung.Dock = System.Windows.Forms.DockStyle.Top
-        Me.ComboBoxZinszahlung.FormattingEnabled = True
-        Me.HelpProvider.SetHelpString(Me.ComboBoxZinszahlung, "Turnus der Zinszahlungen")
-        Me.ComboBoxZinszahlung.Items.AddRange(New Object() {"monatlich", "vierteljährlich", "halbjährlich", "jährlich"})
-        Me.ComboBoxZinszahlung.Location = New System.Drawing.Point(161, 175)
-        Me.ComboBoxZinszahlung.Name = "ComboBoxZinszahlung"
-        Me.HelpProvider.SetShowHelp(Me.ComboBoxZinszahlung, True)
-        Me.ComboBoxZinszahlung.Size = New System.Drawing.Size(152, 21)
-        Me.ComboBoxZinszahlung.TabIndex = 4
-        '
-        'ContextMenuStripKontoverlauf
-        '
-        Me.ContextMenuStripKontoverlauf.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItemKopieren})
-        Me.ContextMenuStripKontoverlauf.Name = "ContextMenuStripKontoverlauf"
-        Me.ContextMenuStripKontoverlauf.Size = New System.Drawing.Size(121, 26)
-        '
-        'ToolStripMenuItemKopieren
-        '
-        Me.ToolStripMenuItemKopieren.Name = "ToolStripMenuItemKopieren"
-        Me.ToolStripMenuItemKopieren.Size = New System.Drawing.Size(120, 22)
-        Me.ToolStripMenuItemKopieren.Text = "kopieren"
-        '
-        'Label_Info
-        '
-        Me.Label_Info.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
-        Me.TableLayoutPanel.SetColumnSpan(Me.Label_Info, 4)
-        Me.Label_Info.Dock = System.Windows.Forms.DockStyle.Top
-        Me.Label_Info.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Label_Info.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label_Info.Image = Global.SchlumpfSoft.DailyInterestCalculator.My.Resources.Resources.Info
-        Me.Label_Info.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Label_Info.Location = New System.Drawing.Point(3, 0)
-        Me.Label_Info.Name = "Label_Info"
-        Me.Label_Info.Size = New System.Drawing.Size(628, 114)
-        Me.Label_Info.TabIndex = 5
-        Me.Label_Info.Text = resources.GetString("Label_Info.Text")
-        Me.Label_Info.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        '
-        'TableLayoutPanel
-        '
-        Me.TableLayoutPanel.ColumnCount = 4
-        Me.TableLayoutPanel.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25.0!))
-        Me.TableLayoutPanel.Controls.Add(Me.ListView_Kontoverlauf, 0, 4)
-        Me.TableLayoutPanel.Controls.Add(Me.Label_Info, 0, 0)
-        Me.TableLayoutPanel.Controls.Add(Me.Label_Startsaldo, 0, 1)
-        Me.TableLayoutPanel.Controls.Add(Me.TextBox_Anfangssaldo, 1, 1)
-        Me.TableLayoutPanel.Controls.Add(Me.ComboBoxZinszahlung, 1, 3)
-        Me.TableLayoutPanel.Controls.Add(Me.Label_Einzahlung, 2, 1)
-        Me.TableLayoutPanel.Controls.Add(Me.Label_Zinszahlung, 0, 3)
-        Me.TableLayoutPanel.Controls.Add(Me.TextBox_Einzahlung, 3, 1)
-        Me.TableLayoutPanel.Controls.Add(Me.TextBox_Laufzeit, 3, 2)
-        Me.TableLayoutPanel.Controls.Add(Me.Label_Zinssatz, 0, 2)
-        Me.TableLayoutPanel.Controls.Add(Me.TextBox_Zinssatz, 1, 2)
-        Me.TableLayoutPanel.Controls.Add(Me.Label_Laufzeit, 2, 2)
-        Me.TableLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TableLayoutPanel.Location = New System.Drawing.Point(0, 0)
-        Me.TableLayoutPanel.MinimumSize = New System.Drawing.Size(600, 450)
-        Me.TableLayoutPanel.Name = "TableLayoutPanel"
-        Me.TableLayoutPanel.RowCount = 5
-        Me.TableLayoutPanel.RowStyles.Add(New System.Windows.Forms.RowStyle())
-        Me.TableLayoutPanel.RowStyles.Add(New System.Windows.Forms.RowStyle())
-        Me.TableLayoutPanel.RowStyles.Add(New System.Windows.Forms.RowStyle())
-        Me.TableLayoutPanel.RowStyles.Add(New System.Windows.Forms.RowStyle())
-        Me.TableLayoutPanel.RowStyles.Add(New System.Windows.Forms.RowStyle())
-        Me.TableLayoutPanel.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
-        Me.TableLayoutPanel.Size = New System.Drawing.Size(634, 511)
-        Me.TableLayoutPanel.TabIndex = 12
-        '
-        'ListView_Kontoverlauf
-        '
-        Me.ListView_Kontoverlauf.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader_Monat, Me.ColumnHeader_Kontostand, Me.ColumnHeader_Zinsen})
-        Me.TableLayoutPanel.SetColumnSpan(Me.ListView_Kontoverlauf, 4)
-        Me.ListView_Kontoverlauf.ContextMenuStrip = Me.ContextMenuStripKontoverlauf
-        Me.ListView_Kontoverlauf.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ListView_Kontoverlauf.FullRowSelect = True
-        Me.ListView_Kontoverlauf.GridLines = True
-        Me.ListView_Kontoverlauf.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable
-        Me.ListView_Kontoverlauf.HideSelection = False
-        Me.ListView_Kontoverlauf.LabelWrap = False
-        Me.ListView_Kontoverlauf.Location = New System.Drawing.Point(5, 207)
-        Me.ListView_Kontoverlauf.Margin = New System.Windows.Forms.Padding(5)
-        Me.ListView_Kontoverlauf.MultiSelect = False
-        Me.ListView_Kontoverlauf.Name = "ListView_Kontoverlauf"
-        Me.ListView_Kontoverlauf.ShowGroups = False
-        Me.ListView_Kontoverlauf.Size = New System.Drawing.Size(624, 299)
-        Me.ListView_Kontoverlauf.TabIndex = 11
-        Me.ListView_Kontoverlauf.TabStop = False
-        Me.ListView_Kontoverlauf.UseCompatibleStateImageBehavior = False
-        Me.ListView_Kontoverlauf.View = System.Windows.Forms.View.Details
-        '
-        'ColumnHeader_Monat
-        '
-        Me.ColumnHeader_Monat.Text = "Monat"
-        Me.ColumnHeader_Monat.Width = 100
-        '
-        'ColumnHeader_Kontostand
-        '
-        Me.ColumnHeader_Kontostand.Text = "Kontostand"
-        Me.ColumnHeader_Kontostand.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
-        Me.ColumnHeader_Kontostand.Width = 150
-        '
-        'ColumnHeader_Zinsen
-        '
-        Me.ColumnHeader_Zinsen.Text = "Zinsen"
-        Me.ColumnHeader_Zinsen.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
-        Me.ColumnHeader_Zinsen.Width = 100
-        '
-        'FormMain
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(634, 511)
-        Me.Controls.Add(Me.TableLayoutPanel)
-        Me.HelpButton = True
-        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
-        Me.MinimumSize = New System.Drawing.Size(650, 550)
-        Me.Name = "FormMain"
-        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Form1"
-        Me.ContextMenuStripKontoverlauf.ResumeLayout(False)
-        Me.TableLayoutPanel.ResumeLayout(False)
-        Me.TableLayoutPanel.PerformLayout()
-        Me.ResumeLayout(False)
+	'Hinweis: Die folgende Prozedur ist für den Windows Form-Designer erforderlich.
+	'Das Bearbeiten ist mit dem Windows Form-Designer möglich.  
+	'Das Bearbeiten mit dem Code-Editor ist nicht möglich.
+	<System.Diagnostics.DebuggerStepThrough()>
+	Private Sub InitializeComponent()
+		Me.components = New ComponentModel.Container()
+		Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormMain))
+		Me.Label_Startsaldo = New Label()
+		Me.TextBox_Anfangssaldo = New TextBox()
+		Me.Label_Einzahlung = New Label()
+		Me.TextBox_Einzahlung = New TextBox()
+		Me.Label_Zinssatz = New Label()
+		Me.Label_Laufzeit = New Label()
+		Me.TextBox_Zinssatz = New TextBox()
+		Me.TextBox_Laufzeit = New TextBox()
+		Me.Label_Zinszahlung = New Label()
+		Me.ComboBox_Zinszahlung = New ComboBox()
+		Me.ContextMenuStrip_Kontoverlauf = New ContextMenuStrip(Me.components)
+		Me.ToolStripMenuItem_Kopieren = New ToolStripMenuItem()
+		Me.Label_Info = New Label()
+		Me.HelpProvider = New HelpProvider()
+		Me.TableLayoutPanel = New TableLayoutPanel()
+		Me.ListView_Kontoverlauf = New ListView()
+		Me.ColumnHeader_Monat = New ColumnHeader()
+		Me.ColumnHeader_Kontostand = New ColumnHeader()
+		Me.ColumnHeader_Zinsen = New ColumnHeader()
+		Me.ContextMenuStrip_Kontoverlauf.SuspendLayout()
+		Me.TableLayoutPanel.SuspendLayout()
+		Me.SuspendLayout()
+		' 
+		' Label_Startsaldo
+		' 
+		Me.Label_Startsaldo.Dock = DockStyle.Fill
+		Me.Label_Startsaldo.Location = New System.Drawing.Point(4, 135)
+		Me.Label_Startsaldo.Margin = New Padding(4, 3, 4, 3)
+		Me.Label_Startsaldo.Name = "Label_Startsaldo"
+		Me.Label_Startsaldo.Padding = New Padding(0, 6, 0, 0)
+		Me.Label_Startsaldo.Size = New System.Drawing.Size(177, 27)
+		Me.Label_Startsaldo.TabIndex = 6
+		Me.Label_Startsaldo.Text = "StartSaldo:" & vbCrLf
+		Me.Label_Startsaldo.TextAlign = Drawing.ContentAlignment.MiddleLeft
+		' 
+		' TextBox_Anfangssaldo
+		' 
+		Me.TextBox_Anfangssaldo.Dock = DockStyle.Top
+		Me.HelpProvider.SetHelpString(Me.TextBox_Anfangssaldo, "anfänglicher Kontostand (ohne Währungszeichen)")
+		Me.TextBox_Anfangssaldo.Location = New System.Drawing.Point(189, 135)
+		Me.TextBox_Anfangssaldo.Margin = New Padding(4, 3, 4, 3)
+		Me.TextBox_Anfangssaldo.Name = "TextBox_Anfangssaldo"
+		Me.TextBox_Anfangssaldo.ScrollBars = ScrollBars.Both
+		Me.HelpProvider.SetShowHelp(Me.TextBox_Anfangssaldo, True)
+		Me.TextBox_Anfangssaldo.Size = New System.Drawing.Size(177, 23)
+		Me.TextBox_Anfangssaldo.TabIndex = 0
+		Me.TextBox_Anfangssaldo.Text = "0"
+		Me.TextBox_Anfangssaldo.TextAlign = HorizontalAlignment.Right
+		Me.TextBox_Anfangssaldo.WordWrap = False
+		' 
+		' Label_Einzahlung
+		' 
+		Me.Label_Einzahlung.Dock = DockStyle.Fill
+		Me.Label_Einzahlung.Location = New System.Drawing.Point(374, 135)
+		Me.Label_Einzahlung.Margin = New Padding(4, 3, 4, 3)
+		Me.Label_Einzahlung.Name = "Label_Einzahlung"
+		Me.Label_Einzahlung.Size = New System.Drawing.Size(177, 27)
+		Me.Label_Einzahlung.TabIndex = 7
+		Me.Label_Einzahlung.Text = "monatliche Zahlung:"
+		Me.Label_Einzahlung.TextAlign = Drawing.ContentAlignment.MiddleLeft
+		' 
+		' TextBox_Einzahlung
+		' 
+		Me.TextBox_Einzahlung.Dock = DockStyle.Top
+		Me.HelpProvider.SetHelpString(Me.TextBox_Einzahlung, "Höhe der monatlichen Einzahlungen (ohne Währungszeichen)")
+		Me.TextBox_Einzahlung.Location = New System.Drawing.Point(559, 135)
+		Me.TextBox_Einzahlung.Margin = New Padding(4, 3, 4, 3)
+		Me.TextBox_Einzahlung.Name = "TextBox_Einzahlung"
+		Me.TextBox_Einzahlung.ScrollBars = ScrollBars.Both
+		Me.HelpProvider.SetShowHelp(Me.TextBox_Einzahlung, True)
+		Me.TextBox_Einzahlung.Size = New System.Drawing.Size(177, 23)
+		Me.TextBox_Einzahlung.TabIndex = 1
+		Me.TextBox_Einzahlung.Text = "0"
+		Me.TextBox_Einzahlung.TextAlign = HorizontalAlignment.Right
+		Me.TextBox_Einzahlung.WordWrap = False
+		' 
+		' Label_Zinssatz
+		' 
+		Me.Label_Zinssatz.Dock = DockStyle.Fill
+		Me.Label_Zinssatz.Location = New System.Drawing.Point(4, 168)
+		Me.Label_Zinssatz.Margin = New Padding(4, 3, 4, 3)
+		Me.Label_Zinssatz.Name = "Label_Zinssatz"
+		Me.Label_Zinssatz.Size = New System.Drawing.Size(177, 27)
+		Me.Label_Zinssatz.TabIndex = 8
+		Me.Label_Zinssatz.Text = "jährlicher Zinssatz:"
+		Me.Label_Zinssatz.TextAlign = Drawing.ContentAlignment.MiddleLeft
+		' 
+		' Label_Laufzeit
+		' 
+		Me.Label_Laufzeit.Dock = DockStyle.Fill
+		Me.Label_Laufzeit.Location = New System.Drawing.Point(374, 168)
+		Me.Label_Laufzeit.Margin = New Padding(4, 3, 4, 3)
+		Me.Label_Laufzeit.Name = "Label_Laufzeit"
+		Me.Label_Laufzeit.Size = New System.Drawing.Size(177, 27)
+		Me.Label_Laufzeit.TabIndex = 9
+		Me.Label_Laufzeit.Text = "Laufzeit (Monate):"
+		Me.Label_Laufzeit.TextAlign = Drawing.ContentAlignment.MiddleLeft
+		' 
+		' TextBox_Zinssatz
+		' 
+		Me.TextBox_Zinssatz.Dock = DockStyle.Top
+		Me.HelpProvider.SetHelpString(Me.TextBox_Zinssatz, "Der jährliche Zinssatz (ohne %-Zeichen)")
+		Me.TextBox_Zinssatz.Location = New System.Drawing.Point(189, 168)
+		Me.TextBox_Zinssatz.Margin = New Padding(4, 3, 4, 3)
+		Me.TextBox_Zinssatz.Name = "TextBox_Zinssatz"
+		Me.TextBox_Zinssatz.ScrollBars = ScrollBars.Both
+		Me.HelpProvider.SetShowHelp(Me.TextBox_Zinssatz, True)
+		Me.TextBox_Zinssatz.Size = New System.Drawing.Size(177, 23)
+		Me.TextBox_Zinssatz.TabIndex = 2
+		Me.TextBox_Zinssatz.Text = "0"
+		Me.TextBox_Zinssatz.TextAlign = HorizontalAlignment.Right
+		Me.TextBox_Zinssatz.WordWrap = False
+		' 
+		' TextBox_Laufzeit
+		' 
+		Me.TextBox_Laufzeit.Dock = DockStyle.Top
+		Me.HelpProvider.SetHelpString(Me.TextBox_Laufzeit, "die Laufzeit des zu berechnenden Kontoverlaufs  (in Monaten)")
+		Me.TextBox_Laufzeit.Location = New System.Drawing.Point(559, 168)
+		Me.TextBox_Laufzeit.Margin = New Padding(4, 3, 4, 3)
+		Me.TextBox_Laufzeit.Name = "TextBox_Laufzeit"
+		Me.TextBox_Laufzeit.ScrollBars = ScrollBars.Both
+		Me.HelpProvider.SetShowHelp(Me.TextBox_Laufzeit, True)
+		Me.TextBox_Laufzeit.Size = New System.Drawing.Size(177, 23)
+		Me.TextBox_Laufzeit.TabIndex = 3
+		Me.TextBox_Laufzeit.Text = "0"
+		Me.TextBox_Laufzeit.TextAlign = HorizontalAlignment.Right
+		Me.TextBox_Laufzeit.WordWrap = False
+		' 
+		' Label_Zinszahlung
+		' 
+		Me.Label_Zinszahlung.Dock = DockStyle.Fill
+		Me.Label_Zinszahlung.Location = New System.Drawing.Point(4, 201)
+		Me.Label_Zinszahlung.Margin = New Padding(4, 3, 4, 3)
+		Me.Label_Zinszahlung.Name = "Label_Zinszahlung"
+		Me.Label_Zinszahlung.Size = New System.Drawing.Size(177, 28)
+		Me.Label_Zinszahlung.TabIndex = 10
+		Me.Label_Zinszahlung.Text = "Zinszahlung:"
+		Me.Label_Zinszahlung.TextAlign = Drawing.ContentAlignment.MiddleLeft
+		' 
+		' ComboBox_Zinszahlung
+		' 
+		Me.ComboBox_Zinszahlung.Dock = DockStyle.Top
+		Me.ComboBox_Zinszahlung.FormattingEnabled = True
+		Me.HelpProvider.SetHelpString(Me.ComboBox_Zinszahlung, "Turnus der Zinszahlungen")
+		Me.ComboBox_Zinszahlung.Location = New System.Drawing.Point(189, 201)
+		Me.ComboBox_Zinszahlung.Margin = New Padding(4, 3, 4, 3)
+		Me.ComboBox_Zinszahlung.Name = "ComboBox_Zinszahlung"
+		Me.HelpProvider.SetShowHelp(Me.ComboBox_Zinszahlung, True)
+		Me.ComboBox_Zinszahlung.Size = New System.Drawing.Size(177, 23)
+		Me.ComboBox_Zinszahlung.TabIndex = 4
+		' 
+		' ContextMenuStrip_Kontoverlauf
+		' 
+		Me.ContextMenuStrip_Kontoverlauf.Items.AddRange(New ToolStripItem() {Me.ToolStripMenuItem_Kopieren})
+		Me.ContextMenuStrip_Kontoverlauf.Name = "ContextMenuStripKontoverlauf"
+		Me.ContextMenuStrip_Kontoverlauf.Size = New System.Drawing.Size(121, 26)
+		' 
+		' ToolStripMenuItem_Kopieren
+		' 
+		Me.ToolStripMenuItem_Kopieren.Name = "ToolStripMenuItem_Kopieren"
+		Me.ToolStripMenuItem_Kopieren.Size = New System.Drawing.Size(120, 22)
+		Me.ToolStripMenuItem_Kopieren.Text = "kopieren"
+		' 
+		' Label_Info
+		' 
+		Me.Label_Info.BorderStyle = BorderStyle.Fixed3D
+		Me.TableLayoutPanel.SetColumnSpan(Me.Label_Info, 4)
+		Me.Label_Info.Dock = DockStyle.Top
+		Me.Label_Info.FlatStyle = FlatStyle.Flat
+		Me.Label_Info.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25F, Drawing.FontStyle.Bold, Drawing.GraphicsUnit.Point, CByte(0))
+		Me.Label_Info.Image = CType(resources.GetObject("Label_Info.Image"), Drawing.Image)
+		Me.Label_Info.ImageAlign = Drawing.ContentAlignment.MiddleLeft
+		Me.Label_Info.Location = New System.Drawing.Point(4, 0)
+		Me.Label_Info.Margin = New Padding(4, 0, 4, 0)
+		Me.Label_Info.Name = "Label_Info"
+		Me.Label_Info.Size = New System.Drawing.Size(732, 132)
+		Me.Label_Info.TabIndex = 5
+		Me.Label_Info.Text = resources.GetString("Label_Info.Text")
+		Me.Label_Info.TextAlign = Drawing.ContentAlignment.MiddleCenter
+		' 
+		' TableLayoutPanel
+		' 
+		Me.TableLayoutPanel.ColumnCount = 4
+		Me.TableLayoutPanel.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+		Me.TableLayoutPanel.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+		Me.TableLayoutPanel.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+		Me.TableLayoutPanel.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+		Me.TableLayoutPanel.Controls.Add(Me.ListView_Kontoverlauf, 0, 4)
+		Me.TableLayoutPanel.Controls.Add(Me.Label_Info, 0, 0)
+		Me.TableLayoutPanel.Controls.Add(Me.Label_Startsaldo, 0, 1)
+		Me.TableLayoutPanel.Controls.Add(Me.TextBox_Anfangssaldo, 1, 1)
+		Me.TableLayoutPanel.Controls.Add(Me.ComboBox_Zinszahlung, 1, 3)
+		Me.TableLayoutPanel.Controls.Add(Me.Label_Einzahlung, 2, 1)
+		Me.TableLayoutPanel.Controls.Add(Me.Label_Zinszahlung, 0, 3)
+		Me.TableLayoutPanel.Controls.Add(Me.TextBox_Einzahlung, 3, 1)
+		Me.TableLayoutPanel.Controls.Add(Me.TextBox_Laufzeit, 3, 2)
+		Me.TableLayoutPanel.Controls.Add(Me.Label_Zinssatz, 0, 2)
+		Me.TableLayoutPanel.Controls.Add(Me.TextBox_Zinssatz, 1, 2)
+		Me.TableLayoutPanel.Controls.Add(Me.Label_Laufzeit, 2, 2)
+		Me.TableLayoutPanel.Dock = DockStyle.Fill
+		Me.TableLayoutPanel.Location = New System.Drawing.Point(0, 0)
+		Me.TableLayoutPanel.Margin = New Padding(4, 3, 4, 3)
+		Me.TableLayoutPanel.MinimumSize = New System.Drawing.Size(700, 519)
+		Me.TableLayoutPanel.Name = "TableLayoutPanel"
+		Me.TableLayoutPanel.RowCount = 5
+		Me.TableLayoutPanel.RowStyles.Add(New RowStyle())
+		Me.TableLayoutPanel.RowStyles.Add(New RowStyle())
+		Me.TableLayoutPanel.RowStyles.Add(New RowStyle())
+		Me.TableLayoutPanel.RowStyles.Add(New RowStyle())
+		Me.TableLayoutPanel.RowStyles.Add(New RowStyle())
+		Me.TableLayoutPanel.RowStyles.Add(New RowStyle(SizeType.Absolute, 23F))
+		Me.TableLayoutPanel.Size = New System.Drawing.Size(740, 590)
+		Me.TableLayoutPanel.TabIndex = 12
+		' 
+		' ListView_Kontoverlauf
+		' 
+		Me.ListView_Kontoverlauf.Columns.AddRange(New ColumnHeader() {Me.ColumnHeader_Monat, Me.ColumnHeader_Kontostand, Me.ColumnHeader_Zinsen})
+		Me.TableLayoutPanel.SetColumnSpan(Me.ListView_Kontoverlauf, 4)
+		Me.ListView_Kontoverlauf.ContextMenuStrip = Me.ContextMenuStrip_Kontoverlauf
+		Me.ListView_Kontoverlauf.Dock = DockStyle.Fill
+		Me.ListView_Kontoverlauf.FullRowSelect = True
+		Me.ListView_Kontoverlauf.GridLines = True
+		Me.ListView_Kontoverlauf.HeaderStyle = ColumnHeaderStyle.Nonclickable
+		Me.ListView_Kontoverlauf.LabelWrap = False
+		Me.ListView_Kontoverlauf.Location = New System.Drawing.Point(6, 238)
+		Me.ListView_Kontoverlauf.Margin = New Padding(6)
+		Me.ListView_Kontoverlauf.MultiSelect = False
+		Me.ListView_Kontoverlauf.Name = "ListView_Kontoverlauf"
+		Me.ListView_Kontoverlauf.ShowGroups = False
+		Me.ListView_Kontoverlauf.Size = New System.Drawing.Size(728, 346)
+		Me.ListView_Kontoverlauf.TabIndex = 11
+		Me.ListView_Kontoverlauf.TabStop = False
+		Me.ListView_Kontoverlauf.UseCompatibleStateImageBehavior = False
+		Me.ListView_Kontoverlauf.View = View.Details
+		' 
+		' ColumnHeader_Monat
+		' 
+		Me.ColumnHeader_Monat.Text = "Monat"
+		Me.ColumnHeader_Monat.Width = 100
+		' 
+		' ColumnHeader_Kontostand
+		' 
+		Me.ColumnHeader_Kontostand.Text = "Kontostand"
+		Me.ColumnHeader_Kontostand.TextAlign = HorizontalAlignment.Center
+		Me.ColumnHeader_Kontostand.Width = 150
+		' 
+		' ColumnHeader_Zinsen
+		' 
+		Me.ColumnHeader_Zinsen.Text = "Zinsen"
+		Me.ColumnHeader_Zinsen.TextAlign = HorizontalAlignment.Center
+		Me.ColumnHeader_Zinsen.Width = 100
+		' 
+		' FormMain
+		' 
+		Me.AutoScaleDimensions = New System.Drawing.SizeF(7F, 15F)
+		Me.AutoScaleMode = AutoScaleMode.Font
+		Me.ClientSize = New System.Drawing.Size(740, 590)
+		Me.Controls.Add(Me.TableLayoutPanel)
+		Me.HelpButton = True
+		Me.Icon = CType(resources.GetObject("$this.Icon"), Drawing.Icon)
+		Me.Margin = New Padding(4, 3, 4, 3)
+		Me.MaximizeBox = False
+		Me.MinimizeBox = False
+		Me.MinimumSize = New System.Drawing.Size(756, 629)
+		Me.Name = "FormMain"
+		Me.StartPosition = FormStartPosition.CenterScreen
+		Me.Text = "Form1"
+		Me.ContextMenuStrip_Kontoverlauf.ResumeLayout(False)
+		Me.TableLayoutPanel.ResumeLayout(False)
+		Me.TableLayoutPanel.PerformLayout()
+		Me.ResumeLayout(False)
 
-    End Sub
-    Private WithEvents Label_Startsaldo As Label
+	End Sub
+	Private WithEvents Label_Startsaldo As Label
     Private WithEvents TextBox_Anfangssaldo As TextBox
     Private WithEvents Label_Einzahlung As Label
     Private WithEvents TextBox_Einzahlung As TextBox
@@ -301,10 +307,10 @@ Partial Class FormMain
     Private WithEvents TextBox_Zinssatz As TextBox
     Private WithEvents TextBox_Laufzeit As TextBox
     Private WithEvents Label_Zinszahlung As Label
-    Private WithEvents ComboBoxZinszahlung As ComboBox
+    Private WithEvents ComboBox_Zinszahlung As ComboBox
     Private WithEvents HelpProvider As HelpProvider
-    Private WithEvents ContextMenuStripKontoverlauf As ContextMenuStrip
-    Private WithEvents ToolStripMenuItemKopieren As ToolStripMenuItem
+    Private WithEvents ContextMenuStrip_Kontoverlauf As ContextMenuStrip
+    Private WithEvents ToolStripMenuItem_Kopieren As ToolStripMenuItem
     Private WithEvents TableLayoutPanel As TableLayoutPanel
     Private WithEvents ListView_Kontoverlauf As ListView
     Private WithEvents ColumnHeader_Monat As ColumnHeader

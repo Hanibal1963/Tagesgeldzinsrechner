@@ -1,0 +1,169 @@
+﻿# Entfernen Sie die folgende Zeile, wenn Sie EDITORCONFIG-Einstellungen von höheren Verzeichnissen vererben möchten.
+root = true
+
+# Visual Basic-Dateien
+[*.vb]
+
+#### Wichtige EditorConfig-Optionen ####
+
+# Einzüge und Abstände
+indent_style = tab
+tab_width = 4
+
+# Einstellungen für neue Zeilen
+end_of_line = crlf
+insert_final_newline = false
+
+#### .NET Codeaktionen ####
+
+# Typmitglied
+
+# Symbolsuche
+
+#### .NET-Codierungskonventionen ####
+
+# Using-Direktiven organisieren
+dotnet_separate_import_directive_groups = true
+dotnet_sort_system_directives_first = true
+file_header_template = unset
+
+# this.- und Me.-Einstellungen
+dotnet_style_qualification_for_event = true:suggestion
+dotnet_style_qualification_for_field = true:suggestion
+dotnet_style_qualification_for_method = true:suggestion
+dotnet_style_qualification_for_property = true:suggestion
+
+# Einstellungen für Sprachschlüsselwörter und BCL-Typen
+dotnet_style_predefined_type_for_locals_parameters_members = false:suggestion
+dotnet_style_predefined_type_for_member_access = false:suggestion
+
+# Einstellungen für Klammern
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:suggestion
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:suggestion
+dotnet_style_parentheses_in_other_operators = always_for_clarity:suggestion
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity:suggestion
+
+# Einstellungen für Modifizierer
+dotnet_style_require_accessibility_modifiers = for_non_interface_members
+
+# Einstellungen für Ausdrucksebene
+dotnet_prefer_system_hash_code = true
+dotnet_style_coalesce_expression = true
+dotnet_style_collection_initializer = true
+dotnet_style_explicit_tuple_names = true
+dotnet_style_namespace_match_folder = true
+dotnet_style_null_propagation = true
+dotnet_style_object_initializer = true
+dotnet_style_operator_placement_when_wrapping = beginning_of_line
+dotnet_style_prefer_auto_properties = true:suggestion
+dotnet_style_prefer_collection_expression = when_types_loosely_match
+dotnet_style_prefer_compound_assignment = true
+dotnet_style_prefer_conditional_expression_over_assignment = true:suggestion
+dotnet_style_prefer_conditional_expression_over_return = true:suggestion
+dotnet_style_prefer_foreach_explicit_cast_in_source = when_strongly_typed
+dotnet_style_prefer_inferred_anonymous_type_member_names = true
+dotnet_style_prefer_inferred_tuple_names = true
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true
+dotnet_style_prefer_non_hidden_explicit_cast_in_source = true
+dotnet_style_prefer_simplified_boolean_expressions = true
+dotnet_style_prefer_simplified_interpolation = true
+
+# Einstellungen für Felder
+dotnet_style_readonly_field = true
+
+# Einstellungen für Parameter
+dotnet_code_quality_unused_parameters = all
+
+# Unterdrückungseinstellungen
+dotnet_remove_unnecessary_suppression_exclusions = none
+
+# Einstellungen für neue Zeilen
+dotnet_style_allow_multiple_blank_lines_experimental = true:suggestion
+dotnet_style_allow_statement_immediately_after_block_experimental = true:suggestion
+
+#### VB-Codierungskonvention ####
+
+# Einstellungen für Modifizierer
+
+# Einstellungen für Ausdrucksebene
+visual_basic_style_prefer_isnot_expression = true
+visual_basic_style_prefer_simplified_object_creation = true
+
+#### Benennungsstile ####
+
+# Benennungsregeln
+
+# Symbolspezifikationen
+
+# Benennungsstile
+
+[*]
+charset = utf-8-bom
+indent_size = unset
+trim_trailing_whitespace = true
+spelling_language = unset
+rulers = unset
+razor_code_block_brace_on_next_line = false
+razor_attribute_indent_style = align_with_first
+razor_ignore_indentation_in_script_or_style_blocks_with_complex_razor = true
+spelling_languages = de-de
+spelling_checkable_types = comments,strings
+spelling_use_default_exclusion_dictionary = true
+spelling_error_severity = information
+commentsvs_enabled = true
+custom_anchor_tag_prefixes = @, $
+
+[*.md]
+md_heading_increment = true:warning
+md_heading_style = consistent:warning
+md_ul_style = consistent:warning
+md_list_indent = true:warning
+md_ul_indent = 2:warning
+md_no_trailing_spaces = true:warning
+md_no_hard_tabs = true:warning
+md_no_reversed_links = true:warning
+md_no_multiple_blanks = true:warning
+md_line_length = 80:warning
+md_commands_show_output = true:warning
+md_no_missing_space_atx = true:warning
+md_no_multiple_space_atx = true:warning
+md_no_missing_space_closed_atx = true:warning
+md_no_multiple_space_closed_atx = true:warning
+md_blanks_around_headings = true:warning
+md_heading_start_left = true:warning
+md_no_duplicate_heading = siblings_only:warning
+md_single_title = true:warning
+md_no_trailing_punctuation = true:warning
+md_no_multiple_space_blockquote = true:warning
+md_no_blanks_blockquote = true:warning
+md_ol_prefix = one_or_ordered:warning
+md_list_marker_space = true:warning
+md_blanks_around_fences = true:warning
+md_blanks_around_lists = true:warning
+md_no_inline_html = true:warning
+md_no_bare_urls = true:warning
+md_hr_style = consistent:warning
+md_no_emphasis_as_heading = true:warning
+md_no_space_in_emphasis = true:warning
+md_no_space_in_code = true:warning
+md_no_space_in_links = true:warning
+md_fenced_code_language = true:warning
+md_first_line_heading = false:warning
+md_no_empty_links = true:warning
+md_no_alt_text = true:warning
+md_code_block_style = consistent:warning
+md_single_trailing_newline = false:warning
+md_code_fence_style = consistent:warning
+md_emphasis_style = consistent:warning
+md_strong_style = consistent:warning
+md_link_fragments = true:warning
+md_reference_links_images = true:warning
+md_link_image_reference_definitions = true:warning
+md_link_image_style = true:warning
+md_table_pipe_style = consistent:warning
+md_table_column_count = true:warning
+md_blanks_around_tables = true:warning
+md_descriptive_link_text = true:warning
+md_table_column_style = true:warning
+md_file_links_exist = true:warning
+md_image_links_exist = true:warning

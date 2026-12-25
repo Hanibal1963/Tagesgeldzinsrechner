@@ -28,7 +28,7 @@ Public Class FormMain
         Dim title As String = My.Application.Info.Title
         Dim copyright As String = My.Application.Info.Copyright
         Dim version As String = My.Application.Info.Version.ToString
-        Me.Text = String.Format("{0} Version {1} {2}", title, version, copyright)
+        Me.Text = $"{title } Version {version } {copyright }"
 
         ' Anfangsinitialisierung der Combobox und sicherstellen das auch Werte vorhanden sind
         If Me.ComboBoxZinszahlung.Items.Count > 0 Then Me.ComboBoxZinszahlung.SelectedIndex = 0
@@ -41,6 +41,7 @@ Public Class FormMain
     ''' <param name="sender">Die TextBox, deren Wert geändert wurde.</param>
     ''' <param name="value">Der neue Wert, der gesetzt werden soll.</param>
     Private Sub SetVariables(sender As TextBox, value As Double)
+
         ' Überprüft, welche TextBox den Wert geändert hat und weist den Wert der entsprechenden Variable zu.
         Select Case True
             Case sender Is Me.TextBox_Anfangssaldo : StartSaldo = value   ' Der Anfangssaldo wurde geändert -> Setzt den Startsaldo
@@ -48,27 +49,33 @@ Public Class FormMain
             Case sender Is Me.TextBox_Laufzeit : Laufzeit = value   ' Die Laufzeit wurde geändert -> Setzt die Laufzeit
             Case sender Is Me.TextBox_Zinssatz : ZinsPa = value  ' Der Zinssatz wurde geändert -> Setzt den Zinssatz pro Jahr
         End Select
+
     End Sub
 
     ''' <summary>
     ''' Wird ausgelöst, wenn sich eine der Eigenschaften ändert.
     ''' </summary>
-    Private Sub FormMain_PropertyChanged() Handles Me.PropertyChanged
-        Calculate_Zinswert() 'Zinswert für Zinszahlung anpassen
-        Me.KontoVerlauf = Calculate_Verlauf() 'Kontoverlauf berechnen und speichern
+    Private Sub FormMain_PropertyChanged() Handles _
+        Me.PropertyChanged
+
+        CalculationFunctions.Calculate_Zinswert() 'Zinswert für Zinszahlung anpassen
+        Me.KontoVerlauf = CalculationFunctions.Calculate_Verlauf() 'Kontoverlauf berechnen und speichern
         Me.ShowVerlauf() 'Kontoverlauf anzeigen
+
     End Sub
 
     ''' <summary>
     ''' Zeigt den berechneten Kontoverlauf in der ListView an.
     ''' </summary>
     Private Sub ShowVerlauf()
+
         Me.ListView_Kontoverlauf.Items.Clear()  ' alte Liste löschen
         For Each KontoInfo As KontoInfo In Me.KontoVerlauf  'neue Liste erzeugen
             ' Eintrag für Monat erzeugen
-            Dim item = New ListViewItem(New String() {KontoInfo.Monat.ToString(), KontoInfo.Kontostand.ToString(), KontoInfo.Zinsen.ToString()})
+            Dim item = New ListViewItem(New String() {$"{KontoInfo.Monat}", $"{KontoInfo.Kontostand}", $"{KontoInfo.Zinsen}"})
             Dim unused = Me.ListView_Kontoverlauf.Items.Add(item) ' erzeugten Eintrag hinzufügen
         Next
+
     End Sub
 
     ''' <summary>
@@ -89,6 +96,7 @@ Public Class FormMain
         If Not Double.TryParse(tb.Text, value) Then Exit Sub
         Me.SetVariables(tb, value) ' Variablen mit den Werten füllen
         RaiseEvent PropertyChanged() ' Ereignis auslösen
+
     End Sub
 
     ''' <summary>
@@ -103,13 +111,10 @@ Public Class FormMain
         TextBox_Anfangssaldo.KeyPress
 
         ' Überprüfen, ob die gedrückte Taste eine Zahl, ein Steuerzeichen oder ein Komma ist
-        If Not Char.IsControl(e.KeyChar) AndAlso Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ","c Then
-            e.Handled = True
-        End If
+        If Not Char.IsControl(e.KeyChar) AndAlso Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ","c Then e.Handled = True
         ' Überprüfen, ob bereits ein Komma in der TextBox vorhanden ist
-        If e.KeyChar = ","c AndAlso DirectCast(sender, TextBox).Text.Contains(","c) Then
-            e.Handled = True
-        End If
+        If e.KeyChar = ","c AndAlso DirectCast(sender, TextBox).Text.Contains(","c) Then e.Handled = True
+
     End Sub
 
     ''' <summary>
@@ -123,6 +128,7 @@ Public Class FormMain
 
         ZinsTurnus = CType(sender, ComboBox).SelectedIndex 'Index des gewählten Eintrags abfragen und speichern
         RaiseEvent PropertyChanged() 'Ereignis auslösen
+
     End Sub
 
     ''' <summary>
@@ -138,131 +144,7 @@ Public Class FormMain
         Dim copyvalue As String = Me.ListView_Kontoverlauf.FocusedItem.SubItems.Item(1).Text
         Clipboard.SetText(copyvalue)
         Dim unused = MessageBox.Show($"Der Kontostand {copyvalue} wurde in die Zwischenablage kopiert.", "Kopieren", MessageBoxButtons.OK, MessageBoxIcon.Information)
+
     End Sub
-
-#Region "Berechnungsfunktionen für den Kontoverlauf"
-
-    ''' <summary>
-    ''' Berechnet den Kontoverlauf für ein Tagesgeldkonto.
-    ''' Für jeden Monat der Laufzeit wird der aktuelle Kontostand und die erhaltenen Zinsen berechnet.
-    ''' Die Zinsgutschrift erfolgt je nach gewähltem Zinsintervall (monatlich, vierteljährlich, halbjährlich, jährlich).
-    ''' </summary>
-    ''' <returns>Liste mit KontoInfo-Objekten für jeden Monat</returns>
-    Private Shared Function Calculate_Verlauf() As List(Of KontoInfo)
-        Dim result As New List(Of KontoInfo) ' Ergebnisliste für den Verlauf initialisieren
-        Dim Zins As Double = 0    ' Variable für die Zinsen des aktuellen Monats
-        Dim Kontostand As Double = StartSaldo  ' Startwert für den Kontostand setzen
-        For Monat As Double = 1 To Laufzeit  ' Für jeden Monat der Laufzeit:
-            Kontostand += Zahlung  ' Monatliche Einzahlung zum Kontostand addieren
-            Select Case ZinsTurnus ' Je nach ZinsTurnus wird die Zinsgutschrift unterschiedlich berechnet
-                Case ZinsInterval.Monatlich : CalculateMonthly(Zins, Kontostand) ' Zinsen werden jeden Monat berechnet und gutgeschrieben
-                Case ZinsInterval.Vierteljaehrlich : CalculateQuarterly(Zins, Kontostand, Monat) ' Zinsen werden nur alle 3 Monate berechnet und gutgeschrieben
-                Case ZinsInterval.Halbjaehrlich : CalculateHalfYearly(Zins, Kontostand, Monat) ' Zinsen werden nur alle 6 Monate berechnet und gutgeschrieben
-                Case ZinsInterval.Jaehrlich : CalculateYearly(Zins, Kontostand, Monat)  ' Zinsen werden nur alle 12 Monate berechnet und gutgeschrieben
-            End Select
-            ' Für den aktuellen Monat ein KontoInfo-Objekt mit Monat, Kontostand und Zinsen zur Ergebnisliste hinzufügen
-            result.Add(New KontoInfo With {.Monat = Monat, .Kontostand = Kontostand, .Zinsen = Zins})
-        Next
-        Return result ' Die vollständige Verlaufsliste zurückgeben
-    End Function
-
-    ''' <summary>
-    ''' Berechnet die Zinsen und aktualisiert den Kontostand für das jährliche Zinsintervall.
-    ''' Wenn der Monat ein Vielfaches von 12 ist, werden die Zinsen berechnet und dem Kontostand hinzugefügt. 
-    ''' </summary>
-    ''' <param name="Zins"></param>
-    ''' <param name="Kontostand"></param>
-    ''' <param name="Monat"></param>
-    Private Shared Sub CalculateYearly(ByRef Zins As Double, ByRef Kontostand As Double, Monat As Double)
-        Zins = If(Monat Mod 12 = 0, Math.Round(Kontostand * ZinsFaktor, 2), 0)
-        Kontostand += Zins
-    End Sub
-
-    ''' <summary>
-    ''' Berechnet die Zinsen für ein Halbjahresintervall.
-    ''' Wenn der Monat ein Vielfaches von 6 ist, werden die Zinsen berechnet und zum Kontostand addiert.
-    ''' </summary>
-    ''' <param name="Zins"></param>
-    ''' <param name="Kontostand"></param>
-    ''' <param name="Monat"></param>
-    Private Shared Sub CalculateHalfYearly(ByRef Zins As Double, ByRef Kontostand As Double, Monat As Double)
-        Zins = If(Monat Mod 6 = 0, Math.Round(Kontostand * ZinsFaktor, 2), 0)
-        Kontostand += Zins
-    End Sub
-
-    ''' <summary>
-    ''' Berechnet die Zinsen für ein vierteljährliches Intervall.
-    ''' Wenn der Monat ein Vielfaches von 3 ist, werden die Zinsen berechnet und zum Kontostand addiert.
-    ''' </summary>
-    ''' <param name="Zins"></param>
-    ''' <param name="Kontostand"></param>
-    ''' <param name="Monat"></param>
-    Private Shared Sub CalculateQuarterly(ByRef Zins As Double, ByRef Kontostand As Double, Monat As Double)
-        Zins = If(Monat Mod 3 = 0, Math.Round(Kontostand * ZinsFaktor, 2), 0)
-        Kontostand += Zins
-    End Sub
-
-    ''' <summary>
-    ''' Berechnet die Zinsen für ein monatliches Intervall.
-    ''' Die Zinsen werden jeden Monat berechnet und zum Kontostand addiert.
-    ''' </summary>
-    ''' <param name="Zins"></param>
-    ''' <param name="Kontostand"></param>
-    Private Shared Sub CalculateMonthly(ByRef Zins As Double, ByRef Kontostand As Double)
-        Zins = Math.Round(Kontostand * ZinsFaktor, 2)
-        Kontostand += Zins
-    End Sub
-
-#End Region
-
-#Region "Berechnungsfunktionen für den Zinswert"
-
-    ''' <summary>
-    ''' Berechnet den Zinswert für den gewählten Zalungsturnus.
-    ''' </summary>
-    Private Shared Sub Calculate_Zinswert()
-        ' Welcher Turnus für die Zinszahlung wurde gewählt?
-        ' 0 = monatlich, 1 = vierteljährlich, 2 = halbjährlich, 3 = jährlich
-        Select Case ZinsTurnus
-            Case 0 : SetMonthlyInterestRate() ' monatliche Zinszahlung
-            Case 1 : SetQuarterlyInterestRate() ' vierteljährliche Zinszahlung
-            Case 2 : SetHalfYearlyInterestRate()  ' halbjährliche Zinszahlung
-            Case 3 : SetYearlyInterestRate() ' jährliche Zinszahlung
-        End Select
-    End Sub
-
-    ''' <summary>
-    ''' Setzt den monatlichen Zinssatzfaktor basierend auf dem angegebenen Zinssatz. 
-    ''' Beispiel: 2% p.a. -> ZinsFaktor = ZinsPa / 365 * 30,42 / 100 = 0,0016668493150685
-    ''' </summary>
-    Private Shared Sub SetMonthlyInterestRate()
-        ZinsFaktor = ((ZinsPa / DAYSPERYEAR) * DAYSPERMONTH) / 100 ' ZinsFaktor entspricht dem Zinssatz für 30,42 Tage (ein Monat)
-    End Sub
-
-    ''' <summary>
-    ''' Setzt den vierteljährlichen Zinssatzfaktor basierend auf dem angegebenen Zinssatz. 
-    ''' Beispiel: 2% p.a. ->ZinsFaktor = 2 / 365 * 30,42 * 3 / 100 = 0,0050005479452055
-    ''' </summary>
-    Private Shared Sub SetQuarterlyInterestRate()
-        ZinsFaktor = ((ZinsPa / DAYSPERYEAR) * (DAYSPERMONTH * 3)) / 100  ' ZinsFaktor entspricht dem Zinssatz für ein Quartal
-    End Sub
-
-    ''' <summary>
-    ''' Setzt den halbjährlichen Zinssatzfaktor basierend auf dem angegebenen Zinssatz. 
-    ''' Beispiel: 2% p.a. -> ZinsFaktor = 2 / 365 * 30,42 * 6 / 100 = 0,010001095890411
-    ''' </summary>
-    Private Shared Sub SetHalfYearlyInterestRate()
-        ZinsFaktor = ((ZinsPa / DAYSPERYEAR) * (DAYSPERMONTH * 6)) / 100  ' ZinsFaktor entspricht dem Zinssatz für 180 Tage (ein halbes Jahr)
-    End Sub
-
-    ''' <summary>
-    ''' Setzt den jährlichen Zinssatzfaktor basierend auf dem angegebenen Zinssatz.
-    ''' Beispiel: 2% p.a. -> ZinsFaktor = 0,02
-    ''' </summary>
-    Private Shared Sub SetYearlyInterestRate()
-        ZinsFaktor = ZinsPa / 100 ' ZinsFaktor entspricht dem jährlichen Zinssatz in Dezimalform
-    End Sub
-
-#End Region
 
 End Class

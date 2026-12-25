@@ -11,7 +11,7 @@ Imports System.Runtime.Versioning
 
 Namespace My
 
-    <SupportedOSPlatform("windows")>
+    <SupportedOSPlatform("Windows")>
     Partial Friend Class MyApplication
 
         ''' <summary>

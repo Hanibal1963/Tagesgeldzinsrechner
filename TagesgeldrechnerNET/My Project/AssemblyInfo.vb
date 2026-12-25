@@ -1,4 +1,4 @@
-Imports System.Reflection
+﻿Imports System.Reflection
 Imports System.Resources
 Imports System.Runtime.InteropServices
 
@@ -10,7 +10,7 @@ Imports System.Runtime.InteropServices
 <Assembly: AssemblyTrademark("SchlumpfSoft")>
 <Assembly: ComVisible(False)>
 <Assembly: Guid("a3bbc338-a925-4aaf-877d-1abf541e7902")>
-<Assembly: AssemblyVersion("1.2026.0929.2")>
-<Assembly: AssemblyFileVersion("1.2026.0929.2")>
+<Assembly: AssemblyVersion("1.2026.1225.2")>
+<Assembly: AssemblyFileVersion("1.2026.1225.2")>
 <Assembly: NeutralResourcesLanguage("de-DE")>
-<Assembly: AssemblyInformationalVersion("0.2025.0525.1")>
+<Assembly: AssemblyInformationalVersion("1.2026.526-preview-02")>

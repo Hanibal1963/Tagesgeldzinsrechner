@@ -10,7 +10,7 @@ Imports System.Runtime.InteropServices
 <Assembly: AssemblyTrademark("SchlumpfSoft")>
 <Assembly: ComVisible(False)>
 <Assembly: Guid("a3bbc338-a925-4aaf-877d-1abf541e7902")>
-<Assembly: AssemblyVersion("1.2026.1225.2")>
-<Assembly: AssemblyFileVersion("1.2026.1225.2")>
+<Assembly: AssemblyVersion("1.2026.1226.9")>
+<Assembly: AssemblyFileVersion("1.2026.1226.9")>
 <Assembly: NeutralResourcesLanguage("de-DE")>
-<Assembly: AssemblyInformationalVersion("1.2026.526-preview-02")>
+<Assembly: AssemblyInformationalVersion("1.2026.526-preview-12")>

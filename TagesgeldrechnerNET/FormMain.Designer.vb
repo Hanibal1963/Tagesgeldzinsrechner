@@ -50,7 +50,7 @@ Partial Class FormMain
 		' Label_Startsaldo
 		' 
 		Me.Label_Startsaldo.Dock = DockStyle.Fill
-		Me.Label_Startsaldo.Location = New System.Drawing.Point(4, 135)
+		Me.Label_Startsaldo.Location = New System.Drawing.Point(4, 87)
 		Me.Label_Startsaldo.Margin = New Padding(4, 3, 4, 3)
 		Me.Label_Startsaldo.Name = "Label_Startsaldo"
 		Me.Label_Startsaldo.Padding = New Padding(0, 6, 0, 0)
@@ -63,7 +63,7 @@ Partial Class FormMain
 		' 
 		Me.TextBox_Anfangssaldo.Dock = DockStyle.Top
 		Me.HelpProvider.SetHelpString(Me.TextBox_Anfangssaldo, "anfänglicher Kontostand (ohne Währungszeichen)")
-		Me.TextBox_Anfangssaldo.Location = New System.Drawing.Point(189, 135)
+		Me.TextBox_Anfangssaldo.Location = New System.Drawing.Point(189, 87)
 		Me.TextBox_Anfangssaldo.Margin = New Padding(4, 3, 4, 3)
 		Me.TextBox_Anfangssaldo.Name = "TextBox_Anfangssaldo"
 		Me.TextBox_Anfangssaldo.ScrollBars = ScrollBars.Both
@@ -77,7 +77,7 @@ Partial Class FormMain
 		' Label_Einzahlung
 		' 
 		Me.Label_Einzahlung.Dock = DockStyle.Fill
-		Me.Label_Einzahlung.Location = New System.Drawing.Point(374, 135)
+		Me.Label_Einzahlung.Location = New System.Drawing.Point(374, 87)
 		Me.Label_Einzahlung.Margin = New Padding(4, 3, 4, 3)
 		Me.Label_Einzahlung.Name = "Label_Einzahlung"
 		Me.Label_Einzahlung.Size = New System.Drawing.Size(177, 27)
@@ -89,7 +89,7 @@ Partial Class FormMain
 		' 
 		Me.TextBox_Einzahlung.Dock = DockStyle.Top
 		Me.HelpProvider.SetHelpString(Me.TextBox_Einzahlung, "Höhe der monatlichen Einzahlungen (ohne Währungszeichen)")
-		Me.TextBox_Einzahlung.Location = New System.Drawing.Point(559, 135)
+		Me.TextBox_Einzahlung.Location = New System.Drawing.Point(559, 87)
 		Me.TextBox_Einzahlung.Margin = New Padding(4, 3, 4, 3)
 		Me.TextBox_Einzahlung.Name = "TextBox_Einzahlung"
 		Me.TextBox_Einzahlung.ScrollBars = ScrollBars.Both
@@ -103,7 +103,7 @@ Partial Class FormMain
 		' Label_Zinssatz
 		' 
 		Me.Label_Zinssatz.Dock = DockStyle.Fill
-		Me.Label_Zinssatz.Location = New System.Drawing.Point(4, 168)
+		Me.Label_Zinssatz.Location = New System.Drawing.Point(4, 120)
 		Me.Label_Zinssatz.Margin = New Padding(4, 3, 4, 3)
 		Me.Label_Zinssatz.Name = "Label_Zinssatz"
 		Me.Label_Zinssatz.Size = New System.Drawing.Size(177, 27)
@@ -114,7 +114,7 @@ Partial Class FormMain
 		' Label_Laufzeit
 		' 
 		Me.Label_Laufzeit.Dock = DockStyle.Fill
-		Me.Label_Laufzeit.Location = New System.Drawing.Point(374, 168)
+		Me.Label_Laufzeit.Location = New System.Drawing.Point(374, 120)
 		Me.Label_Laufzeit.Margin = New Padding(4, 3, 4, 3)
 		Me.Label_Laufzeit.Name = "Label_Laufzeit"
 		Me.Label_Laufzeit.Size = New System.Drawing.Size(177, 27)
@@ -126,7 +126,7 @@ Partial Class FormMain
 		' 
 		Me.TextBox_Zinssatz.Dock = DockStyle.Top
 		Me.HelpProvider.SetHelpString(Me.TextBox_Zinssatz, "Der jährliche Zinssatz (ohne %-Zeichen)")
-		Me.TextBox_Zinssatz.Location = New System.Drawing.Point(189, 168)
+		Me.TextBox_Zinssatz.Location = New System.Drawing.Point(189, 120)
 		Me.TextBox_Zinssatz.Margin = New Padding(4, 3, 4, 3)
 		Me.TextBox_Zinssatz.Name = "TextBox_Zinssatz"
 		Me.TextBox_Zinssatz.ScrollBars = ScrollBars.Both
@@ -141,7 +141,7 @@ Partial Class FormMain
 		' 
 		Me.TextBox_Laufzeit.Dock = DockStyle.Top
 		Me.HelpProvider.SetHelpString(Me.TextBox_Laufzeit, "die Laufzeit des zu berechnenden Kontoverlaufs  (in Monaten)")
-		Me.TextBox_Laufzeit.Location = New System.Drawing.Point(559, 168)
+		Me.TextBox_Laufzeit.Location = New System.Drawing.Point(559, 120)
 		Me.TextBox_Laufzeit.Margin = New Padding(4, 3, 4, 3)
 		Me.TextBox_Laufzeit.Name = "TextBox_Laufzeit"
 		Me.TextBox_Laufzeit.ScrollBars = ScrollBars.Both
@@ -155,7 +155,7 @@ Partial Class FormMain
 		' Label_Zinszahlung
 		' 
 		Me.Label_Zinszahlung.Dock = DockStyle.Fill
-		Me.Label_Zinszahlung.Location = New System.Drawing.Point(4, 201)
+		Me.Label_Zinszahlung.Location = New System.Drawing.Point(4, 153)
 		Me.Label_Zinszahlung.Margin = New Padding(4, 3, 4, 3)
 		Me.Label_Zinszahlung.Name = "Label_Zinszahlung"
 		Me.Label_Zinszahlung.Size = New System.Drawing.Size(177, 28)
@@ -168,7 +168,7 @@ Partial Class FormMain
 		Me.ComboBox_Zinszahlung.Dock = DockStyle.Top
 		Me.ComboBox_Zinszahlung.FormattingEnabled = True
 		Me.HelpProvider.SetHelpString(Me.ComboBox_Zinszahlung, "Turnus der Zinszahlungen")
-		Me.ComboBox_Zinszahlung.Location = New System.Drawing.Point(189, 201)
+		Me.ComboBox_Zinszahlung.Location = New System.Drawing.Point(189, 153)
 		Me.ComboBox_Zinszahlung.Margin = New Padding(4, 3, 4, 3)
 		Me.ComboBox_Zinszahlung.Name = "ComboBox_Zinszahlung"
 		Me.HelpProvider.SetShowHelp(Me.ComboBox_Zinszahlung, True)
@@ -193,16 +193,15 @@ Partial Class FormMain
 		Me.TableLayoutPanel.SetColumnSpan(Me.Label_Info, 4)
 		Me.Label_Info.Dock = DockStyle.Top
 		Me.Label_Info.FlatStyle = FlatStyle.Flat
-		Me.Label_Info.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25F, Drawing.FontStyle.Bold, Drawing.GraphicsUnit.Point, CByte(0))
-		Me.Label_Info.Image = CType(resources.GetObject("Label_Info.Image"), Drawing.Image)
-		Me.Label_Info.ImageAlign = Drawing.ContentAlignment.MiddleLeft
+		Me.Label_Info.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25F, Drawing.FontStyle.Regular, Drawing.GraphicsUnit.Point, CByte(0))
+		Me.Label_Info.ImageAlign = Drawing.ContentAlignment.TopLeft
 		Me.Label_Info.Location = New System.Drawing.Point(4, 0)
 		Me.Label_Info.Margin = New Padding(4, 0, 4, 0)
 		Me.Label_Info.Name = "Label_Info"
-		Me.Label_Info.Size = New System.Drawing.Size(732, 132)
+		Me.Label_Info.Size = New System.Drawing.Size(732, 84)
 		Me.Label_Info.TabIndex = 5
 		Me.Label_Info.Text = resources.GetString("Label_Info.Text")
-		Me.Label_Info.TextAlign = Drawing.ContentAlignment.MiddleCenter
+		Me.Label_Info.TextAlign = Drawing.ContentAlignment.MiddleLeft
 		' 
 		' TableLayoutPanel
 		' 
@@ -248,12 +247,12 @@ Partial Class FormMain
 		Me.ListView_Kontoverlauf.GridLines = True
 		Me.ListView_Kontoverlauf.HeaderStyle = ColumnHeaderStyle.Nonclickable
 		Me.ListView_Kontoverlauf.LabelWrap = False
-		Me.ListView_Kontoverlauf.Location = New System.Drawing.Point(6, 238)
+		Me.ListView_Kontoverlauf.Location = New System.Drawing.Point(6, 190)
 		Me.ListView_Kontoverlauf.Margin = New Padding(6)
 		Me.ListView_Kontoverlauf.MultiSelect = False
 		Me.ListView_Kontoverlauf.Name = "ListView_Kontoverlauf"
 		Me.ListView_Kontoverlauf.ShowGroups = False
-		Me.ListView_Kontoverlauf.Size = New System.Drawing.Size(728, 346)
+		Me.ListView_Kontoverlauf.Size = New System.Drawing.Size(728, 394)
 		Me.ListView_Kontoverlauf.TabIndex = 11
 		Me.ListView_Kontoverlauf.TabStop = False
 		Me.ListView_Kontoverlauf.UseCompatibleStateImageBehavior = False

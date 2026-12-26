@@ -55,51 +55,51 @@ Public Class CalculationFunctions
 
     End Sub
 
-    ''' <summary>
-    ''' Berechnet die Zinsen und aktualisiert den Kontostand für das jährliche Zinsintervall.
-    ''' Wenn der Monat ein Vielfaches von 12 ist, werden die Zinsen berechnet und dem Kontostand hinzugefügt. 
-    ''' </summary>
-    ''' <param name="Zins"></param>
-    ''' <param name="Kontostand"></param>
-    ''' <param name="Monat"></param>
-    Private Shared Sub CalculateYearly(ByRef Zins As Double, ByRef Kontostand As Double, Monat As Double)
-        Zins = If(Monat Mod 12 = 0, Math.Round(Kontostand * ZinsFaktor, 2), 0)
-        Kontostand += Zins
-    End Sub
+	''' <summary>
+	''' Berechnet die Zinsen und aktualisiert den Kontostand für eine jährliche Zinszahlung.
+	''' Wenn der Monat ein Vielfaches von 12 ist, werden die Zinsen berechnet und dem Kontostand hinzugefügt. 
+	''' </summary>
+	''' <param name="Zins"></param>
+	''' <param name="Kontostand"></param>
+	''' <param name="Monat"></param>
+	Private Shared Sub CalculateYearly(ByRef Zins As Double, ByRef Kontostand As Double, Monat As Double)
+		Zins = If(Monat Mod 12 = 0, Math.Round(Kontostand * ZinsFaktor, 2), 0)
+		Kontostand = Math.Round(Kontostand + Zins, 2) ' Kontostand auf 2 Nachkommastellen runden)
+	End Sub
 
-    ''' <summary>
-    ''' Berechnet die Zinsen für ein Halbjahresintervall.
-    ''' Wenn der Monat ein Vielfaches von 6 ist, werden die Zinsen berechnet und zum Kontostand addiert.
-    ''' </summary>
-    ''' <param name="Zins"></param>
-    ''' <param name="Kontostand"></param>
-    ''' <param name="Monat"></param>
-    Private Shared Sub CalculateHalfYearly(ByRef Zins As Double, ByRef Kontostand As Double, Monat As Double)
-        Zins = If(Monat Mod 6 = 0, Math.Round(Kontostand * ZinsFaktor, 2), 0)
-        Kontostand += Zins
-    End Sub
+	''' <summary>
+	''' Berechnet die Zinsen und aktualisiert den Kontostandfür für eine haljährliche Zinszahlung.
+	''' Wenn der Monat ein Vielfaches von 6 ist, werden die Zinsen berechnet und zum Kontostand addiert.
+	''' </summary>
+	''' <param name="Zins"></param>
+	''' <param name="Kontostand"></param>
+	''' <param name="Monat"></param>
+	Private Shared Sub CalculateHalfYearly(ByRef Zins As Double, ByRef Kontostand As Double, Monat As Double)
+		Zins = If(Monat Mod 6 = 0, Math.Round(Kontostand * ZinsFaktor, 2), 0)
+		Kontostand = Math.Round(Kontostand + Zins, 2) ' Kontostand auf 2 Nachkommastellen runden)
+	End Sub
 
-    ''' <summary>
-    ''' Berechnet die Zinsen für ein vierteljährliches Intervall.
-    ''' Wenn der Monat ein Vielfaches von 3 ist, werden die Zinsen berechnet und zum Kontostand addiert.
-    ''' </summary>
-    ''' <param name="Zins"></param>
-    ''' <param name="Kontostand"></param>
-    ''' <param name="Monat"></param>
-    Private Shared Sub CalculateQuarterly(ByRef Zins As Double, ByRef Kontostand As Double, Monat As Double)
-        Zins = If(Monat Mod 3 = 0, Math.Round(Kontostand * ZinsFaktor, 2), 0)
-        Kontostand += Zins
-    End Sub
+	''' <summary>
+	''' Berechnet die Zinsen und aktualisiert den Kontostand für eine vierteljährliche Zinszahlung.
+	''' Wenn der Monat einVielfaches von 3 ist, werden die Zinsen berechnet und zum Kontostand addiert.
+	''' </summary>
+	''' <param name="Zins"></param>
+	''' <param name="Kontostand"></param>
+	''' <param name="Monat"></param>
+	Private Shared Sub CalculateQuarterly(ByRef Zins As Double, ByRef Kontostand As Double, Monat As Double)
+		Zins = If(Monat Mod 3 = 0, Math.Round(Kontostand * ZinsFaktor, 2), 0)
+		Kontostand = Math.Round(Kontostand + Zins, 2) ' Kontostand auf 2 Nachkommastellen runden)
+	End Sub
 
-    ''' <summary>
-    ''' Berechnet die Zinsen für ein monatliches Intervall.
-    ''' Die Zinsen werden jeden Monat berechnet und zum Kontostand addiert.
-    ''' </summary>
-    ''' <param name="Zins"></param>
-    ''' <param name="Kontostand"></param>
-    Private Shared Sub CalculateMonthly(ByRef Zins As Double, ByRef Kontostand As Double)
-        Zins = Math.Round(Kontostand * ZinsFaktor, 2)
-        Kontostand += Zins
-    End Sub
+	''' <summary>
+	''' Berechnet die Zinsen und aktualisiert den Kontostand für eine monatliches Zinszahlung.
+	''' Die Zinsen werden für jeden Monat berechnet und zum Kontostand addiert.
+	''' </summary>
+	''' <param name="Zins"></param>
+	''' <param name="Kontostand"></param>
+	Private Shared Sub CalculateMonthly(ByRef Zins As Double, ByRef Kontostand As Double)
+		Zins = Math.Round(Kontostand * ZinsFaktor, 2)
+		Kontostand = Math.Round(Kontostand + Zins, 2) ' Kontostand auf 2 Nachkommastellen runden)
+	End Sub
 
 End Class

@@ -124,21 +124,12 @@
   <data name="ContextMenuStrip_Kontoverlauf.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>140, 17</value>
   </data>
-  <data name="Label_Info.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAAPxJREFUOE+lkz0KwkAQhXMCL2BhZWebyjt5BA+SToxg4yW0kFzA0kD8QQwKgiQY
-        lHG/uIG4yYqaBwO7M+89diYTx0SSJK4KT0WoItPBmZyraVWoYkuFvz5dZbiMpT/bSWcc5cGZHDU4cLXs
-        BS0O/NVZupONDOaxLPaJHNN7HpzJUYMD981EXXwKvelWgkMqNlCDo038QuzyNNxNcXsU5VEGHLi6HRcD
-        j/54oglytjwatBiEDIk+vwVcNGgxyJg0wzJhewFcNGg/GtTNAJgG1hZsBmYL1iHaDMwhNvuMehdqF+ly
-        e+RRgFplkYC6NFtloE3++5nKUMUffmfHeQItwRFsVeCjHwAAAABJRU5ErkJggg==
-</value>
-  </data>
   <data name="Label_Info.Text" xml:space="preserve">
     <value>Dieses Tool berechnet den Kontoverlauf eines Tagesgeldkontos nach deinen Eingaben in den entsprechenden Feldern.
 Dabei wird davon ausgegangen das eventuelle Einzahlungen am Monatsanfang erfolgen.
 Weiterhin werden die Zinsen nach dem bei deutschen Banken üblichen Verfahren berechnet (d.h. ein Monat hat 30,42 Tage und ein Jahr 365 Tage).
-Wenn eine Bank ein anderes Verfahren verwendet kommt es zu einem fehlerhaftem Ergebnis, für eine ungefähre Übersicht der eventuell anfallenden Zinsen ist es aber ausreichend.</value>
+Wenn eine Bank ein anderes Verfahren verwendet kommt es zu einem fehlerhaftem Ergebnis, für eine ungefähre Übersicht der eventuell anfallenden Zinsen ist es aber ausreichend.
+Es gibt auch vereinzelt Banken die Zinsen täglich auszahlen, dies wird hier nicht berücksichtigt.</value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
